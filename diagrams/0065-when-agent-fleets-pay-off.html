@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0065 — When Do Agent Fleets Pay Off</title>
+<meta name="tags" content="agentic-ai research openclaw">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #EEEAE3; --surface: #F5F2EC; --fg: #111827; --fg-sub: #6B7280; --fg-muted: #9CA3AF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'Inter', -apple-system, sans-serif; padding: 28px 16px 48px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
+h1 { font-size: 22px; font-weight: 600; color: var(--fg); text-align: center; margin: 4px 0 2px; }
+.subtitle { font-size: 13px; color: var(--fg-sub); text-align: center; max-width: 560px; margin-bottom: 8px; }
+.diagram-wrap { width: 100%; max-width: 760px; overflow-x: auto; background: var(--surface); border-radius: 16px; padding: 36px 32px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04); }
+svg { display: block; width: 100%; height: auto; min-width: 580px; }
+.caption { font-size: 11px; color: var(--fg-sub); max-width: 760px; padding: 0 4px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<p class="eyebrow">OCAISA research — agentic fleet economics</p>
+<h1>When do agent fleets pay off?</h1>
+<p class="subtitle">The rule that recurred across every source in the research, named or self-run: three conditions must all hold, or the overhead wins.</p>
+
+<div class="diagram-wrap">
+<svg viewBox="0 0 680 480" font-family="'Inter', -apple-system, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three stacked conditions — work splits into independent pieces, a machine verifier exists, a human owns the spec — branch into two outcomes: if all three hold, the fleet pays off (Carlini, Stripe Minions, DoltLite); if any is missing, overhead dominates (Yegge, Ronacher, METR).">
+
+<defs>
+  <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <polygon points="0 0,8 3,0 6" fill="#444441"/>
+  </marker>
+</defs>
+
+<rect x="180" y="40" width="320" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="340" y="58" font-size="14" font-weight="500" fill="#444441" text-anchor="middle" dominant-baseline="central">Work splits</text>
+<text x="340" y="76" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">into independent pieces</text>
+
+<line x1="340" y1="96" x2="340" y2="156" stroke="#444441" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="348" y="126" font-size="12" fill="#5F5E5A">and</text>
+
+<rect x="180" y="156" width="320" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="340" y="174" font-size="14" font-weight="500" fill="#444441" text-anchor="middle" dominant-baseline="central">Machine verifier exists</text>
+<text x="340" y="192" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">tests, compiler, CI checks</text>
+
+<line x1="340" y1="212" x2="340" y2="272" stroke="#444441" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="348" y="242" font-size="12" fill="#5F5E5A">and</text>
+
+<rect x="180" y="272" width="320" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="340" y="290" font-size="14" font-weight="500" fill="#444441" text-anchor="middle" dominant-baseline="central">Human owns the spec</text>
+<text x="340" y="308" font-size="12" fill="#5F5E5A" text-anchor="middle" dominant-baseline="central">not just approves output</text>
+
+<path d="M340,328 L340,378 L180,378 L180,388" fill="none" stroke="#444441" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M340,328 L340,378 L480,378 L480,388" fill="none" stroke="#444441" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="260" y="370" font-size="12" fill="#5F5E5A" text-anchor="middle">all three hold</text>
+<text x="410" y="370" font-size="12" fill="#5F5E5A" text-anchor="middle">missing any one</text>
+
+<rect x="40" y="388" width="280" height="56" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="180" y="406" font-size="14" font-weight="500" fill="#27500A" text-anchor="middle" dominant-baseline="central">Fleet pays off</text>
+<text x="180" y="424" font-size="12" fill="#3B6D11" text-anchor="middle" dominant-baseline="central">Carlini · Stripe · DoltLite</text>
+
+<rect x="340" y="388" width="280" height="56" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="480" y="406" font-size="14" font-weight="500" fill="#791F1F" text-anchor="middle" dominant-baseline="central">Overhead dominates</text>
+<text x="480" y="424" font-size="12" fill="#A32D2D" text-anchor="middle" dominant-baseline="central">Yegge · Ronacher · METR</text>
+
+</svg>
+</div>
+
+<p class="caption">Named evidence: Carlini's 16-agent C compiler, Stripe's Minions (1,300+ PRs/week, fully agent-written, human-reviewed), and DoltHub's DoltLite fork all had independent, parallelizable work plus a hard verifier plus a human-owned spec. Steve Yegge's Gas Town, Armin Ronacher's "The Coming Loop," and METR's RCT (developers 19% slower while feeling 20% faster) are the strongest cases for what happens when one of the three is missing.</p>
+
+</body>
+</html>
