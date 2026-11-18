@@ -64,25 +64,25 @@
 <div class="page">
   <header>
     <h1>Today in Play</h1>
-    <p class="subtitle">150 open items shown across openclaw/ops — a point-in-time snapshot, not a live feed.</p>
-    <p class="meta-line">Pulled 2026-11-10 23:14 UTC. 12 security-tagged item(s) withheld from this public page across all buckets. Interactive version (full detail, private): <a href="https://claude.ai/artifact/5Sz1B8x7F7ELZsFcXz4HYc">Claude artifact</a>.</p>
+    <p class="subtitle">175 open items shown across openclaw/ops — a point-in-time snapshot, not a live feed.</p>
+    <p class="meta-line">Pulled 2026-11-18 08:01 UTC. 6 security-tagged item(s) withheld from this public page across all buckets. Interactive version (full detail, private): <a href="https://claude.ai/artifact/5Sz1B8x7F7ELZsFcXz4HYc">Claude artifact</a>.</p>
   </header>
   <section class="stats">
     <a class="stat-card sev-bad" href="#bucket-hil">
       <div class="stat-label">HIL — needs Martin</div>
-      <div class="stat-value">4</div>
+      <div class="stat-value">1</div>
     </a>
     <a class="stat-card sev-ok" href="#bucket-running">
       <div class="stat-label">Running now</div>
-      <div class="stat-value">2</div>
+      <div class="stat-value">3</div>
     </a>
     <a class="stat-card sev-ok" href="#bucket-inflight">
       <div class="stat-label">In-flight</div>
-      <div class="stat-value">9</div>
+      <div class="stat-value">4</div>
     </a>
     <a class="stat-card sev-warn" href="#bucket-blocked">
       <div class="stat-label">Blocked</div>
-      <div class="stat-value">9</div>
+      <div class="stat-value">10</div>
     </a>
     <a class="stat-card sev-neutral" href="#bucket-review">
       <div class="stat-label">In review</div>
@@ -90,11 +90,11 @@
     </a>
     <a class="stat-card sev-warn" href="#bucket-p1_queued">
       <div class="stat-label">P1 queued</div>
-      <div class="stat-value">14</div>
+      <div class="stat-value">16</div>
     </a>
     <a class="stat-card sev-neutral" href="#bucket-touched_today">
       <div class="stat-label">Touched today</div>
-      <div class="stat-value">17</div>
+      <div class="stat-value">0</div>
     </a>
   </section>
   <section class="board">
@@ -102,34 +102,7 @@
       <div class="bucket-head"><h2>HIL — needs Martin</h2></div>
       <p class="bucket-note">Open issues tagged <code>type/hil</code>: waiting on a vai before anyone moves them.</p>
       <p class="withheld-note">1 security-tagged item(s) withheld from this public view — see the internal tracker.</p>
-      <div class="table-wrap">
-        <table class="issue-table">
-          <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
-          <tbody>
-            <tr>
-              <td class="num">415</td>
-              <td class="title">offload-pixel9a: success-shaped output regardless of what happened</td>
-              <td class="labels">project/ops-live, type/hil</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-08 17:57</td>
-            </tr>
-            <tr>
-              <td class="num">408</td>
-              <td class="title">decision: wire foto tag into future-arrivals pipeline</td>
-              <td class="labels">project/ops-live, type/hil</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-06 15:00</td>
-            </tr>
-            <tr>
-              <td class="num">297</td>
-              <td class="title">New box — plan &amp; orderly migration from Intel minicz to Apple Silicon Mac</td>
-              <td class="labels">priority/p2, project/upgrade-prep, type/hil</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-09-21 11:26</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="empty">No items in this bucket.</p>
     </div>
     <div class="bucket-section sev-ok" id="bucket-running">
       <div class="bucket-head"><h2>Running now</h2></div>
@@ -138,6 +111,13 @@
         <table class="issue-table">
           <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
           <tbody>
+            <tr>
+              <td class="num">443</td>
+              <td class="title">ltadata: browser-based LTA tennis puller → SQLite → Obsidian vault (shareradar pattern)</td>
+              <td class="labels">project/ops-live</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-17 08:11</td>
+            </tr>
             <tr>
               <td class="num">343</td>
               <td class="title">Gateway plugin-host retirement race: engine degrades to legacy mid-turn (plugin-setup-module:1613)</td>
@@ -150,7 +130,7 @@
               <td class="title">Replace lossless-claw with Hermes-style dual-layer summarizer</td>
               <td class="labels"></td>
               <td class="owner">cc</td>
-              <td class="owner">2026-10-04 20:51</td>
+              <td class="owner">2026-11-15 09:56</td>
             </tr>
           </tbody>
         </table>
@@ -164,6 +144,13 @@
           <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
           <tbody>
             <tr>
+              <td class="num">407</td>
+              <td class="title">fix: openclaw message send fails with GATEWAY_SECRET_REF_UNAVAILABLE in cron context</td>
+              <td class="labels">project/comms-infra</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-16 18:50</td>
+            </tr>
+            <tr>
               <td class="num">387</td>
               <td class="title">Pixel 9a → minicz verified offload (adb) — spec + script</td>
               <td class="labels"></td>
@@ -171,60 +158,18 @@
               <td class="owner">2026-11-08 18:06</td>
             </tr>
             <tr>
-              <td class="num">363</td>
-              <td class="title">Google rotation trial — Section D: Host cleanup sweep (independent)</td>
-              <td class="labels"></td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-10-26 16:01</td>
-            </tr>
-            <tr>
-              <td class="num">362</td>
-              <td class="title">Google rotation trial — Section C: Post-trial cleanup &amp; 24h monitoring</td>
-              <td class="labels"></td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-10-26 16:01</td>
-            </tr>
-            <tr>
-              <td class="num">361</td>
-              <td class="title">Google rotation trial — Section B: ggmcmr password change (trial)</td>
-              <td class="labels"></td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-10-26 16:01</td>
-            </tr>
-            <tr>
-              <td class="num">360</td>
-              <td class="title">Google rotation trial — Section A: Backup &amp; pre-flight (gate)</td>
-              <td class="labels"></td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-10-26 16:01</td>
-            </tr>
-            <tr>
               <td class="num">359</td>
               <td class="title">Google credential rotation — limited trial v1 (ggmcmr)</td>
               <td class="labels"></td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-10-27 10:01</td>
+              <td class="owner">2026-11-12 09:38</td>
             </tr>
             <tr>
-              <td class="num">187</td>
-              <td class="title">sermo-cato-guard cron (auto-delete future [Cato] messages from topic 111)</td>
-              <td class="labels">project/comms-infra</td>
+              <td class="num">318</td>
+              <td class="title">hermes-memory Chunk 2: Assemble Layer 1 — Structured Eviction (stopgap)</td>
+              <td class="labels">project/horizon-board, project/summarizer</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-09-13 11:02</td>
-            </tr>
-            <tr>
-              <td class="num">186</td>
-              <td class="title">sermo-cato-purge skill (retroactive purge of [Cato] messages from topic 111)</td>
-              <td class="labels"></td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-09-13 11:02</td>
-            </tr>
-            <tr>
-              <td class="num">185</td>
-              <td class="title">openrouter-rankings cron auto-delete patch (prevention)</td>
-              <td class="labels">project/comms-infra</td>
-              <td class="owner">polo</td>
-              <td class="owner">2026-10-09 10:58</td>
+              <td class="owner">2026-11-16 16:45</td>
             </tr>
           </tbody>
         </table>
@@ -239,20 +184,6 @@
           <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
           <tbody>
             <tr>
-              <td class="num">408</td>
-              <td class="title">decision: wire foto tag into future-arrivals pipeline</td>
-              <td class="labels">project/ops-live, type/hil</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-06 15:00</td>
-            </tr>
-            <tr>
-              <td class="num">395</td>
-              <td class="title">ops: 9.36 upgrade readiness — pre-flight checklist and decision log</td>
-              <td class="labels"></td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-09 11:34</td>
-            </tr>
-            <tr>
               <td class="num">365</td>
               <td class="title">External drive backup strategy: 4tb-a has NO working backup (GB Pro stale 9 months, RAID 0, no TM)</td>
               <td class="labels"></td>
@@ -265,6 +196,27 @@
               <td class="labels"></td>
               <td class="owner">(unassigned)</td>
               <td class="owner">2026-10-24 20:51</td>
+            </tr>
+            <tr>
+              <td class="num">362</td>
+              <td class="title">Google rotation trial — Section C: Post-trial cleanup &amp; 24h monitoring</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-12 09:39</td>
+            </tr>
+            <tr>
+              <td class="num">361</td>
+              <td class="title">Google rotation trial — Section B: ggmcmr password change (trial)</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-12 09:39</td>
+            </tr>
+            <tr>
+              <td class="num">360</td>
+              <td class="title">Google rotation trial — Section A: Backup &amp; pre-flight (gate)</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-12 09:39</td>
             </tr>
             <tr>
               <td class="num">329</td>
@@ -326,32 +278,46 @@
           <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
           <tbody>
             <tr>
-              <td class="num">431</td>
-              <td class="title">forgejo_token.py: intermittent vault resolution failure is BWS 429 rate limiting, misreported as empty secret</td>
-              <td class="labels">priority/p1</td>
+              <td class="num">460</td>
+              <td class="title">[gateway-reliability] Remote model-catalog refresh blocks main thread — confirmed root cause of ops#459 hang</td>
+              <td class="labels">priority/p1, project/session-reliability</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 23:08</td>
+              <td class="owner">2026-11-17 20:06</td>
             </tr>
             <tr>
-              <td class="num">428</td>
-              <td class="title">secrets.sh: GITHUB_TOKEN and others silently fall through to stale Keychain copy instead of BWS</td>
+              <td class="num">456</td>
+              <td class="title">[backup-integrity] crontab backups silently stale 6-10 days — TCC diagnosis-first, migration lean (local breakage 78)</td>
+              <td class="labels">priority/p1, project/ops-live</td>
+              <td class="owner">polo</td>
+              <td class="owner">2026-11-17 19:32</td>
+            </tr>
+            <tr>
+              <td class="num">440</td>
+              <td class="title">agent→agent messaging: sessions_send silently drops input to busy targets; no returned status proves delivery (zeno↔Polo)</td>
               <td class="labels">priority/p1, project/ops-live</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 19:47</td>
+              <td class="owner">2026-11-11 15:32</td>
+            </tr>
+            <tr>
+              <td class="num">438</td>
+              <td class="title">codex: cloud move never fires for pre-tagged PDFs (process_tagged.py path)</td>
+              <td class="labels">priority/p1, project/ops-live</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-16 18:57</td>
             </tr>
             <tr>
               <td class="num">426</td>
               <td class="title">Git working tree hygiene: stale tracked browser profile (browser/clawd/user-data) + 5.5k dirty paths incl. possible saved-credential data</td>
               <td class="labels">priority/p1, project/ops-live</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 17:20</td>
+              <td class="owner">2026-11-11 11:25</td>
             </tr>
             <tr>
               <td class="num">416</td>
               <td class="title">Research triage paradigm — pattern-match incoming research against ocaisa&#x27;s mental model before investigating</td>
               <td class="labels">priority/p1, project/protocol</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 12:26</td>
+              <td class="owner">2026-11-17 22:47</td>
             </tr>
             <tr>
               <td class="num">411</td>
@@ -409,91 +375,7 @@
     <div class="bucket-section sev-neutral" id="bucket-touched_today">
       <div class="bucket-head"><h2>Touched today</h2></div>
       <p class="bucket-note">Open issues updated today (UTC).</p>
-      <p class="withheld-note">6 security-tagged item(s) withheld from this public view — see the internal tracker.</p>
-      <div class="table-wrap">
-        <table class="issue-table">
-          <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
-          <tbody>
-            <tr>
-              <td class="num">431</td>
-              <td class="title">forgejo_token.py: intermittent vault resolution failure is BWS 429 rate limiting, misreported as empty secret</td>
-              <td class="labels">priority/p1</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 23:08</td>
-            </tr>
-            <tr>
-              <td class="num">428</td>
-              <td class="title">secrets.sh: GITHUB_TOKEN and others silently fall through to stale Keychain copy instead of BWS</td>
-              <td class="labels">priority/p1, project/ops-live</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 19:47</td>
-            </tr>
-            <tr>
-              <td class="num">426</td>
-              <td class="title">Git working tree hygiene: stale tracked browser profile (browser/clawd/user-data) + 5.5k dirty paths incl. possible saved-credential data</td>
-              <td class="labels">priority/p1, project/ops-live</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 17:20</td>
-            </tr>
-            <tr>
-              <td class="num">423</td>
-              <td class="title">[SUPERSEDED] AGENTS.md rewrite v0 — proposal for review (targeted wrong file; see comment)</td>
-              <td class="labels">project/identity-refactor</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 15:38</td>
-            </tr>
-            <tr>
-              <td class="num">420</td>
-              <td class="title">SESSION_CANONICAL_KEY_MIGRATION_REQUIRED — untracked session-store condition, 3 incidents across 2 agents, no owner</td>
-              <td class="labels">project/session-identity, project/session-reliability</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 12:56</td>
-            </tr>
-            <tr>
-              <td class="num">419</td>
-              <td class="title">io session bricked by non-canonical persisted session key (agent:io:telegram:io:direct:*)</td>
-              <td class="labels">priority/p1, project/session-reliability</td>
-              <td class="owner">polo</td>
-              <td class="owner">2026-11-10 00:17</td>
-            </tr>
-            <tr>
-              <td class="num">416</td>
-              <td class="title">Research triage paradigm — pattern-match incoming research against ocaisa&#x27;s mental model before investigating</td>
-              <td class="labels">priority/p1, project/protocol</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 12:26</td>
-            </tr>
-            <tr>
-              <td class="num">329</td>
-              <td class="title">vai-gate channel protocol: is direct CC-terminal instruction a valid vai channel? (OPEN - not settled)</td>
-              <td class="labels">project/protocol</td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 12:26</td>
-            </tr>
-            <tr>
-              <td class="num">264</td>
-              <td class="title">a2a-bus: add fromAgent validation against agentRuntimeIdentity</td>
-              <td class="labels">priority/p2, project/protocol</td>
-              <td class="owner">io</td>
-              <td class="owner">2026-11-10 12:26</td>
-            </tr>
-            <tr>
-              <td class="num">230</td>
-              <td class="title">Crontab cleanup — Martin manual action required (ctx-guard + c2-polo-compact-trigger)</td>
-              <td class="labels"></td>
-              <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 12:29</td>
-            </tr>
-            <tr>
-              <td class="num">45</td>
-              <td class="title">CC Telegram identity: messages show as &#x27;polo&#x27;, not &#x27;cc&#x27;</td>
-              <td class="labels">project/comms-infra</td>
-              <td class="owner">mc</td>
-              <td class="owner">2026-11-10 09:06</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="empty">No items in this bucket.</p>
     </div>
   </section>
   <footer>
