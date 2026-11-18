@@ -1,0 +1,169 @@
+<title>Research Triage Converged</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* layout: single decision slide — pipeline spine left, decision fork right, mirror-lesson footer */
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1c1a16; --ink-dim:#6b6558;
+  --rule:#d9d4c7; --accent:#b5491f; --accent-soft:#f0e2d6;
+  --good:#2f6b4f; --warn:#9c6b12; --mono-bg:#ece7db;
+  font-size:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130f; --surface:#1d1a15; --ink:#f1ede3; --ink-dim:#a39b89;
+    --rule:#3a352b; --accent:#e8793f; --accent-soft:#2c2118;
+    --good:#5fb98a; --warn:#d9a441; --mono-bg:#252017;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --surface:#1d1a15; --ink:#f1ede3; --ink-dim:#a39b89;
+  --rule:#3a352b; --accent:#e8793f; --accent-soft:#2c2118;
+  --good:#5fb98a; --warn:#d9a441; --mono-bg:#252017;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:28px;
+}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif; text-wrap:balance; margin:0}
+.wrap{max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:22px}
+
+.eyebrow{
+  text-transform:uppercase; letter-spacing:0.12em; font-size:0.72rem;
+  color:var(--accent); font-weight:700;
+}
+.title{font-size:clamp(1.6rem,3.4vw,2.4rem); font-weight:600; line-height:1.08; margin-top:6px}
+.sub{color:var(--ink-dim); font-size:0.98rem; margin-top:8px; max-width:62ch}
+
+.stats{display:flex; gap:22px; flex-wrap:wrap; margin-top:14px}
+.stat{display:flex; flex-direction:column; gap:2px}
+.stat b{font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-variant-numeric:tabular-nums}
+.stat span{font-size:0.74rem; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.06em}
+
+.grid{display:grid; grid-template-columns:1.25fr 1fr; gap:20px}
+@media (max-width:820px){ .grid{grid-template-columns:1fr} }
+
+.panel{
+  background:var(--surface); border:1px solid var(--rule); border-radius:14px;
+  padding:22px; min-width:0;
+}
+.panel h2{font-size:1.02rem; font-weight:600; margin-bottom:4px}
+.panel .hint{color:var(--ink-dim); font-size:0.82rem; margin-bottom:16px}
+
+.pipe{display:flex; flex-direction:column; gap:0}
+.step{display:grid; grid-template-columns:28px 1fr; gap:14px; position:relative; padding-bottom:16px}
+.step:last-child{padding-bottom:0}
+.step .dot{
+  width:28px; height:28px; border-radius:50%; background:var(--accent-soft);
+  color:var(--accent); display:flex; align-items:center; justify-content:center;
+  font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.78rem; z-index:1;
+}
+.step:not(:last-child)::before{
+  content:""; position:absolute; left:13px; top:28px; bottom:-16px; width:2px; background:var(--rule);
+}
+.step .body{min-width:0; padding-top:2px}
+.step .body b{font-family:'Space Grotesk',sans-serif; font-size:0.92rem}
+.step .body p{margin:3px 0 0; color:var(--ink-dim); font-size:0.84rem; line-height:1.45}
+
+.fork{display:flex; flex-direction:column; gap:14px}
+.opt{border:1px solid var(--rule); border-radius:10px; padding:14px 16px; background:var(--mono-bg)}
+.opt.build{border-color:var(--good)}
+.opt.shelve{border-color:var(--warn)}
+.opt .tag{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.84rem; display:flex; align-items:center; gap:8px}
+.opt.build .tag{color:var(--good)}
+.opt.shelve .tag{color:var(--warn)}
+.opt p{margin:6px 0 0; font-size:0.82rem; color:var(--ink-dim); line-height:1.45}
+.pill{
+  display:inline-block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;
+  padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:700;
+}
+
+.aside{border-top:1px dashed var(--rule); margin-top:16px; padding-top:14px}
+.aside b{font-size:0.82rem}
+.aside p{margin:4px 0 0; font-size:0.8rem; color:var(--ink-dim); line-height:1.45}
+
+.mirror{
+  background:var(--accent-soft); border-radius:14px; padding:20px 22px;
+  display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start;
+}
+@media (max-width:600px){ .mirror{grid-template-columns:1fr} }
+.mirror .mark{font-family:'Space Grotesk',sans-serif; font-size:2.2rem; color:var(--accent); line-height:1}
+.mirror blockquote{margin:0; font-size:1.02rem; line-height:1.5; font-weight:500}
+.mirror cite{display:block; margin-top:8px; font-size:0.76rem; color:var(--ink-dim); font-style:normal}
+
+.foot{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--ink-dim); font-size:0.74rem; border-top:1px solid var(--rule); padding-top:12px}
+</style>
+
+<div class="wrap">
+
+  <div>
+    <div class="eyebrow">ops#416 — decision brief</div>
+    <h1 class="title">Research Triage: the thread converged.</h1>
+    <p class="sub">Eight external models produced 250KB on OpenClaw practice. Two findings survived contact with the live system. Nine days of adversarial review turned that gap into a buildable pipeline — and a decision still waiting on you.</p>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>days open</span></div>
+      <div class="stat"><b>5</b><span>reviewers</span></div>
+      <div class="stat"><b>14</b><span>amendments</span></div>
+      <div class="stat"><b>2 / 8</b><span>findings survived</span></div>
+      <div class="stat"><b>8+</b><span>days on your vai</span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="panel">
+      <h2>The converged pipeline</h2>
+      <div class="hint">What a research report has to survive before anyone acts on it</div>
+      <div class="pipe">
+        <div class="step"><div class="dot">1</div><div class="body"><b>INGEST</b><p>Reject reports with no resolving citations — one check, on the whole report.</p></div></div>
+        <div class="step"><div class="dot">2</div><div class="body"><b>EXTRACT</b><p>Structure-agnostic claim pulling. Gated first: a held-out set is adjudicated before any code is written — neither surviving finding was a heading or a bold line.</p></div></div>
+        <div class="step"><div class="dot">3</div><div class="body"><b>RANK</b><p>By surprise; cap at N. The remainder is recorded as unranked, never silently dropped.</p></div></div>
+        <div class="step"><div class="dot">4</div><div class="body"><b>TRIAGE</b><p>Two-axis table — epistemic (consistent / conflicting / unknown) × actionability (unblocks nothing / something / inapplicable). Every termination carries an artifact, a reason, and a read timestamp.</p></div></div>
+        <div class="step"><div class="dot">5</div><div class="body"><b>INVESTIGATE</b><p>Only conflicting × unblocks-something, and unknown × unblocks-something. Confirmatory <em>and</em> refutatory check, both — the one amendment that already changed a verdict on this ticket.</p></div></div>
+        <div class="step"><div class="dot">6</div><div class="body"><b>PROPOSE</b><p>A work-package candidate, gated the same way any io brief is gated before build.</p></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Decision needed from you</h2>
+      <div class="hint">Both branches have a buildable next step — picking one is the only blocker left</div>
+      <div class="fork">
+        <div class="opt build">
+          <div class="tag">Option 1 <span class="pill">build</span></div>
+          <p>Build the extractor-first spec. Gate everything downstream on one held-out viability test. If it can't recover a table-cell finding or a PR-thread aside at acceptable recall, stop and say so — don't build the rest of the pipeline on a broken front end.</p>
+        </div>
+        <div class="opt shelve">
+          <div class="tag">Option 2 <span class="pill">shelve</span></div>
+          <p>Adopt the manual checklist the thread already converged on — same six steps, done by hand. No code, no extractor risk, no held-out test to run.</p>
+        </div>
+      </div>
+      <div class="aside">
+        <b>Independent of either choice:</b>
+        <p><code>ops#398</code> — the canonical EGO ledger has drifted 70 days with no owner. Surfaced by this review, needs assigning either way.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mirror">
+    <div class="mark">&ldquo;</div>
+    <div>
+      <blockquote>The lesson everyone already learned was "ask what we added locally." The mirror that's still unlearned: ask what we last verified. Every agent in this thread reasoned from when it was told, not when it checked.</blockquote>
+      <cite>zeno, 22:42 GMT — on two "open" flags that had in fact been closed for 55 days</cite>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Source: Forgejo openclaw/ops #416, comments 4892–5968</span>
+    <span>Prepared for Martin's vai — 2026-11-18</span>
+  </div>
+
+</div>
