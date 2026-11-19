@@ -64,8 +64,8 @@
 <div class="page">
   <header>
     <h1>Today in Play</h1>
-    <p class="subtitle">165 open items shown across openclaw/ops — a point-in-time snapshot, not a live feed.</p>
-    <p class="meta-line">Pulled 2026-11-16 10:09 UTC. 6 security-tagged item(s) withheld from this public page across all buckets. Interactive version (full detail, private): <a href="https://claude.ai/artifact/5Sz1B8x7F7ELZsFcXz4HYc">Claude artifact</a>.</p>
+    <p class="subtitle">192 open items shown across openclaw/ops — a point-in-time snapshot, not a live feed.</p>
+    <p class="meta-line">Pulled 2026-11-19 17:38 UTC. 8 security-tagged item(s) withheld from this public page across all buckets. Interactive version (full detail, private): <a href="https://claude.ai/artifact/5Sz1B8x7F7ELZsFcXz4HYc">Claude artifact</a>.</p>
   </header>
   <section class="stats">
     <a class="stat-card sev-bad" href="#bucket-hil">
@@ -90,11 +90,11 @@
     </a>
     <a class="stat-card sev-warn" href="#bucket-p1_queued">
       <div class="stat-label">P1 queued</div>
-      <div class="stat-value">14</div>
+      <div class="stat-value">16</div>
     </a>
     <a class="stat-card sev-neutral" href="#bucket-touched_today">
       <div class="stat-label">Touched today</div>
-      <div class="stat-value">0</div>
+      <div class="stat-value">17</div>
     </a>
   </section>
   <section class="board">
@@ -116,7 +116,7 @@
               <td class="title">ltadata: browser-based LTA tennis puller → SQLite → Obsidian vault (shareradar pattern)</td>
               <td class="labels">project/ops-live</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-14 13:42</td>
+              <td class="owner">2026-11-19 14:44</td>
             </tr>
             <tr>
               <td class="num">343</td>
@@ -130,7 +130,7 @@
               <td class="title">Replace lossless-claw with Hermes-style dual-layer summarizer</td>
               <td class="labels"></td>
               <td class="owner">cc</td>
-              <td class="owner">2026-11-15 09:56</td>
+              <td class="owner">2026-11-18 15:23</td>
             </tr>
           </tbody>
         </table>
@@ -148,7 +148,7 @@
               <td class="title">fix: openclaw message send fails with GATEWAY_SECRET_REF_UNAVAILABLE in cron context</td>
               <td class="labels">project/comms-infra</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-11 11:25</td>
+              <td class="owner">2026-11-16 18:50</td>
             </tr>
             <tr>
               <td class="num">387</td>
@@ -169,7 +169,7 @@
               <td class="title">hermes-memory Chunk 2: Assemble Layer 1 — Structured Eviction (stopgap)</td>
               <td class="labels">project/horizon-board, project/summarizer</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-15 21:42</td>
+              <td class="owner">2026-11-16 16:45</td>
             </tr>
           </tbody>
         </table>
@@ -278,6 +278,20 @@
           <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
           <tbody>
             <tr>
+              <td class="num">460</td>
+              <td class="title">[gateway-reliability] Remote model-catalog refresh blocks main thread — confirmed root cause of ops#459 hang</td>
+              <td class="labels">priority/p1, project/session-reliability</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-17 20:06</td>
+            </tr>
+            <tr>
+              <td class="num">456</td>
+              <td class="title">[backup-integrity] crontab backups silently stale 6-10 days — TCC diagnosis-first, migration lean (local breakage 78)</td>
+              <td class="labels">priority/p1, project/ops-live</td>
+              <td class="owner">polo</td>
+              <td class="owner">2026-11-17 19:32</td>
+            </tr>
+            <tr>
               <td class="num">440</td>
               <td class="title">agent→agent messaging: sessions_send silently drops input to busy targets; no returned status proves delivery (zeno↔Polo)</td>
               <td class="labels">priority/p1, project/ops-live</td>
@@ -289,7 +303,7 @@
               <td class="title">codex: cloud move never fires for pre-tagged PDFs (process_tagged.py path)</td>
               <td class="labels">priority/p1, project/ops-live</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-11 13:29</td>
+              <td class="owner">2026-11-16 18:57</td>
             </tr>
             <tr>
               <td class="num">426</td>
@@ -303,7 +317,7 @@
               <td class="title">Research triage paradigm — pattern-match incoming research against ocaisa&#x27;s mental model before investigating</td>
               <td class="labels">priority/p1, project/protocol</td>
               <td class="owner">(unassigned)</td>
-              <td class="owner">2026-11-10 12:26</td>
+              <td class="owner">2026-11-19 14:33</td>
             </tr>
             <tr>
               <td class="num">411</td>
@@ -361,7 +375,119 @@
     <div class="bucket-section sev-neutral" id="bucket-touched_today">
       <div class="bucket-head"><h2>Touched today</h2></div>
       <p class="bucket-note">Open issues updated today (UTC).</p>
-      <p class="empty">No items in this bucket.</p>
+      <p class="withheld-note">2 security-tagged item(s) withheld from this public view — see the internal tracker.</p>
+      <div class="table-wrap">
+        <table class="issue-table">
+          <thead><tr><th>No.</th><th>Issue</th><th>Labels</th><th>Owner</th><th>Updated</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="num">492</td>
+              <td class="title">Github error - io</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 16:40</td>
+            </tr>
+            <tr>
+              <td class="num">490</td>
+              <td class="title">E2: Notion page review — ltadata lesson vs amended charter</td>
+              <td class="labels">project/workflow-ma-update</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:25</td>
+            </tr>
+            <tr>
+              <td class="num">489</td>
+              <td class="title">C3: main-trim decision record (chars-not-bytes finding) — blocked: Martin</td>
+              <td class="labels">project/workflow-ma-update</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 16:09</td>
+            </tr>
+            <tr>
+              <td class="num">488</td>
+              <td class="title">D4: EGO gate telemetry fix + MIG-1 scope-enumerated migration check script</td>
+              <td class="labels">project/workflow-ma-update</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:25</td>
+            </tr>
+            <tr>
+              <td class="num">487</td>
+              <td class="title">multi-agent work - outputs</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:33</td>
+            </tr>
+            <tr>
+              <td class="num">486</td>
+              <td class="title">D3: paradigm doc assembly (three failure classes as distinct gate types)</td>
+              <td class="labels">project/workflow-ma-update</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:25</td>
+            </tr>
+            <tr>
+              <td class="num">485</td>
+              <td class="title">D1: claim-ledger spike (executable checks; hooks/loaders indexed first)</td>
+              <td class="labels">project/workflow-ma-update</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:33</td>
+            </tr>
+            <tr>
+              <td class="num">484</td>
+              <td class="title">B2+B3: recurrence detector (two assertions + synthetic-fire test) and log-gap fix</td>
+              <td class="labels">project/workflow-ma-update</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 17:35</td>
+            </tr>
+            <tr>
+              <td class="num">479</td>
+              <td class="title">multi-agent work retro- fixes #479</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 13:41</td>
+            </tr>
+            <tr>
+              <td class="num">478</td>
+              <td class="title">multi-agent work in action - lessons</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:12</td>
+            </tr>
+            <tr>
+              <td class="num">477</td>
+              <td class="title">[runbook] Session-store forensics method: transcript archives are zstd-encoded (LIKE-on-blob returns confident zeros) + durable-channel rule for inter-agent rulings</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 17:35</td>
+            </tr>
+            <tr>
+              <td class="num">476</td>
+              <td class="title">multi-agent work in action, ticket 475</td>
+              <td class="labels"></td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 17:33</td>
+            </tr>
+            <tr>
+              <td class="num">443</td>
+              <td class="title">ltadata: browser-based LTA tennis puller → SQLite → Obsidian vault (shareradar pattern)</td>
+              <td class="labels">project/ops-live</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:44</td>
+            </tr>
+            <tr>
+              <td class="num">420</td>
+              <td class="title">SESSION_CANONICAL_KEY_MIGRATION_REQUIRED — untracked session-store condition, 3 incidents across 2 agents, no owner</td>
+              <td class="labels">project/session-identity, project/session-reliability</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 11:26</td>
+            </tr>
+            <tr>
+              <td class="num">416</td>
+              <td class="title">Research triage paradigm — pattern-match incoming research against ocaisa&#x27;s mental model before investigating</td>
+              <td class="labels">priority/p1, project/protocol</td>
+              <td class="owner">(unassigned)</td>
+              <td class="owner">2026-11-19 14:33</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
   <footer>
