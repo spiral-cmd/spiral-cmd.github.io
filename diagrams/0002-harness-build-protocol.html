@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Harness — a build protocol, not software</title>
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5f6b76; --line:#c9d3da;
+    --green:#2e7d32; --green-bg:#f2f8f2; --green-line:#cde5cf;
+    --red:#c62828; --red-bg:#fdf4f3; --red-line:#f2cdc8;
+    --blue:#33691e00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fafbfc;color:var(--ink);
+       font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       padding:36px 24px 48px}
+  .wrap{max-width:1020px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .sub b{color:var(--ink)}
+  .lane{border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px;margin:0 0 22px;background:#fff}
+  .lane.good{background:var(--green-bg);border-color:var(--green-line)}
+  .lane.bad{background:var(--red-bg);border-color:var(--red-line)}
+  .lane h2{font-size:16px;margin:0 0 2px}
+  .lane h2 .tag{font-weight:600;font-size:12px;padding:2px 9px;border-radius:20px;margin-left:8px;vertical-align:2px}
+  .good .tag{background:#dff2e0;color:var(--green)}
+  .bad .tag{background:#f9e0dc;color:var(--red)}
+  .lane .why{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .flow{display:flex;align-items:stretch;gap:0}
+  .box{flex:1;background:#fff;border:1.5px solid #b8c4cc;border-radius:11px;padding:11px 12px 10px;position:relative}
+  .good .box{border-color:#9cc4a0}
+  .box .n{position:absolute;top:-11px;left:12px;background:#fff;border:1.5px solid #9cc4a0;color:var(--green);
+          font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px}
+  .box h3{font-size:13.5px;margin:2px 0 4px;letter-spacing:.02em}
+  .box p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+  .box p em{color:var(--ink);font-style:normal;font-weight:600}
+  .arr{align-self:center;padding:0 7px;color:#78909c;font-size:20px;font-weight:700;user-select:none}
+  .gate{align-self:center;padding:0 7px;color:var(--green);font-size:12px;font-weight:700;text-align:center;line-height:1.2;user-select:none}
+  .gate small{display:block;color:var(--muted);font-weight:600;font-size:10.5px}
+  .loop{margin:6px 2px 0}
+  .loopnote{color:var(--red);font-size:12.5px;font-weight:600;text-align:center;margin-top:-2px}
+  .bflow{display:flex;align-items:stretch}
+  .bad .box{border-color:#e0a49c;background:#fff}
+  .bad .box .n{border-color:#e0a49c;color:var(--red)}
+  .bad .arr{color:#c98b82}
+  .foot{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+  .foot b{color:var(--ink)}
+  .foot .q{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>&ldquo;Harness&rdquo; = the sequence you work in</h1>
+  <p class="sub">A <b>build protocol, not software</b> &mdash; not OpenClaw, not a framework. The sequence is the discipline; the scripts it uses are disposable instruments.</p>
+
+  <!-- WITH HARNESS -->
+  <section class="lane good">
+    <h2>With harness <span class="tag">errors found early &amp; cheaply, by the agent</span></h2>
+    <p class="why">Same ambition &mdash; each mistake costs minutes, not evenings.</p>
+
+    <div class="flow">
+      <div class="box"><span class="n">1</span>
+        <h3>DEFINE &ldquo;CORRECT&rdquo;</h3>
+        <p><em>Ground truth first.</em> An artifact that <em>is</em> the spec &mdash; e.g. Martin&rsquo;s browser export: &ldquo;these results match my criteria.&rdquo;</p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="box"><span class="n">2</span>
+        <h3>WRITE THE CHECK</h3>
+        <p><em>Acceptance test before the build.</em> ~10 lines: diff the output against ground truth.</p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="box"><span class="n">3</span>
+        <h3>BUILD</h3>
+        <p>The actual code &mdash; built <em>on a defined target</em>, not on an assumption.</p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="box"><span class="n">4</span>
+        <h3>RUN THE CHECK</h3>
+        <p>30 seconds. <em>Literal diff output</em> &mdash; &ldquo;6/20 match, 14 wrong&rdquo; &mdash; not a narrative.</p>
+      </div>
+      <div class="gate">passes &#10003;<small>only then</small></div>
+      <div class="box"><span class="n">5</span>
+        <h3>CLAIM SUCCESS</h3>
+        <p><em>Evidence, not narrative.</em> No acceptance run &rarr; no success report.</p>
+      </div>
+    </div>
+
+    <div class="loop">
+      <svg viewBox="0 0 960 54" width="100%" height="54" aria-hidden="true">
+        <defs>
+          <marker id="rh" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0,0 L8,4.5 L0,9 Z" fill="#c62828"/>
+          </marker>
+        </defs>
+        <!-- from under box 4 back to under box 3 -->
+        <path d="M 700 4 L 700 30 L 470 30 L 470 10"
+              fill="none" stroke="#c62828" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#rh)"/>
+        <text x="585" y="48" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c62828"
+              font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">fails &#8594; fix &mdash; cheap, early, found by the agent</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- WITHOUT HARNESS -->
+  <section class="lane bad">
+    <h2>Without harness <span class="tag">tennis-radar, 2026-11-30</span></h2>
+    <p class="why">Same task, same ambition &mdash; every error found late, at full cost, by the human.</p>
+    <div class="bflow">
+      <div class="box"><span class="n">a</span>
+        <h3>BUILD ON ASSUMPTION</h3>
+        <p>&ldquo;URL params returned <em>some</em> results, so the method works.&rdquo; No target defined.</p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="box"><span class="n">b</span>
+        <h3>&ldquo;SUCCESS&rdquo; REPORTED &mdash; TWICE</h3>
+        <p>No check existed, so nothing could stop the report.</p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="box"><span class="n">c</span>
+        <h3>WRONG OUTPUT LOOKS RIGHT</h3>
+        <p>Healthy-looking CSV: 30% recall, 3 data states merged, no provenance &mdash; invisible by eye.</p>
+      </div>
+      <div class="arr">&rarr;</div>
+      <div class="box"><span class="n">d</span>
+        <h3>FOUND LATE, BY THE HUMAN</h3>
+        <p>Martin challenges the data; manual browser verification; the evening is the price.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot"><b>The contract in one sentence:</b> <span class="q">&ldquo;These results match my search criteria &mdash; your script should generate the same results.&rdquo;</span> Ground truth is the acceptance contract; the check enforces it; the sequence above is the harness. Build the check first, and &ldquo;fiddly and expensive&rdquo; becomes routine.</p>
+</div>
+</body>
+</html>
