@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="tags" content="isaac,matchday,routine,consistency,psychology">
+  <title>0003 — Match Day Cards</title>
+  <style>
+    :root {
+      --bg: #F7F5F1;
+      --surface: #FFFFFF;
+      --fg: #1A1A1A;
+      --fg-sub: #5A5A5A;
+      --fg-muted: #9A9A9A;
+      --accent: #01696f;
+      --accent-soft: rgba(1,105,111,0.08);
+      --warn: #B45309;
+      --line: rgba(0,0,0,0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--fg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck { width: 100%; max-width: 760px; }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 44px 48px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 0 0 1px var(--line);
+      min-height: 420px;
+      flex-direction: column;
+    }
+    .slide.active { display: flex; }
+
+    .eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--fg-muted);
+      margin-bottom: 18px;
+    }
+    .eyebrow .num { color: var(--accent); }
+
+    h1 { font-size: 30px; font-weight: 650; letter-spacing: -0.6px; line-height: 1.2; margin-bottom: 10px; }
+    h2 { font-size: 26px; font-weight: 650; letter-spacing: -0.5px; line-height: 1.25; margin-bottom: 16px; }
+
+    .lede { font-size: 15px; color: var(--fg-sub); line-height: 1.7; margin-bottom: 22px; }
+
+    .do {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .do .lbl {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+    }
+    .do p { font-size: 15px; line-height: 1.65; }
+
+    .why {
+      font-size: 13px; color: var(--fg-sub); line-height: 1.7;
+      border-top: 1px solid var(--line); padding-top: 14px; margin-top: auto;
+    }
+    .why strong { color: var(--fg); font-weight: 600; }
+
+    .quote {
+      font-size: 14px; font-style: italic; color: var(--fg-sub);
+      line-height: 1.7; border-left: 2px solid var(--line);
+      padding-left: 16px; margin: 14px 0;
+    }
+    .quote cite { display: block; font-style: normal; font-size: 11px; color: var(--fg-muted); margin-top: 6px; }
+
+    .list { list-style: none; margin: 8px 0 0; }
+    .list li {
+      font-size: 15px; line-height: 1.6; padding: 9px 0 9px 26px;
+      position: relative; border-bottom: 1px solid var(--line);
+    }
+    .list li:last-child { border-bottom: none; }
+    .list li::before {
+      content: "→"; position: absolute; left: 0;
+      color: var(--accent); font-weight: 600;
+    }
+
+    .big { font-size: 20px; font-weight: 600; line-height: 1.5; letter-spacing: -0.2px; }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 18px; padding: 0 4px;
+    }
+    .nav button {
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--fg); font-size: 13px; font-weight: 600;
+      padding: 9px 18px; border-radius: 9px; cursor: pointer;
+      font-family: inherit;
+    }
+    .nav button:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .nav button:disabled { opacity: 0.35; cursor: default; }
+    .nav button:disabled:hover { background: var(--surface); border-color: var(--line); color: var(--fg); }
+    .counter { font-size: 12px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+
+    .dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(0,0,0,0.12); cursor: pointer; transition: background 0.15s;
+    }
+    .dot.on { background: var(--accent); }
+
+    @media (max-width: 600px) {
+      .slide { padding: 30px 24px 26px; min-height: 380px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 21px; }
+      .lede, .do p, .list li { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <div class="eyebrow"><span class="num">01</span> · Match Day</div>
+    <h1>Eleven cards for match day</h1>
+    <p class="lede">One action per card. Not things to feel — things to do. Read them before you walk on, then pick the one that matters today.</p>
+    <div class="why"><strong>Why cards:</strong> under pressure you don't reach for your best thinking. You reach for what's already loaded. These are the things worth loading.</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">02</span> · Warm-up</div>
+    <h2>Warm up to gather information, not to judge</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Arrive early. Hit for twenty minutes. Get a sweat on. Then watch your opponent: which side do they avoid? What happens on a high ball? What happens when they have to move?</p>
+    </div>
+    <div class="quote">"This is a time to gather information, not a time to judge."<cite>Bollettieri, Tennis Handbook</cite></div>
+    <div class="why"><strong>Why:</strong> a flat warm-up is the first sign of a flat day. If you're not bouncing, that's information too — and the answer is to move more, not to try harder.</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">03</span> · On court</div>
+    <h2>Presence is feet, eyes, breath</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Between every point: feet moving, eyes on the strings, one breath. That's it. Not thinking about the last point, not planning the next one yet.</p>
+    </div>
+    <div class="why"><strong>Why:</strong> the critical time is between points. That's when the mind leaves the ball and starts wandering — to the score, to the last miss, to the sideline.</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">04</span> · Score</div>
+    <h2>Call the score out loud, every point</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Before you serve, say the score. Out loud. Your voice, not theirs. Then serve.</p>
+    </div>
+    <div class="why"><strong>Why:</strong> calling the score is the smallest act of ownership there is. It means you know where the match is, and you're the one running it — not the opponent, not the umpire, not the sideline.</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">05</span> · Reset</div>
+    <h2>Turn away, one breath, one word</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>After a miss: turn away from the net, take one breath, say one word. Pick your word — "next" or "feet" — and use the same one every time.</p>
+    </div>
+    <div class="why"><strong>Why:</strong> the negative self-talk fills the gap between points because there's nothing else in it. Give the gap something to do and the talk has nowhere to land.</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">06</span> · Serve</div>
+    <h2>Same routine before every serve</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Bounce. Breathe. Look at the target. Serve. Same sequence on first serves and second serves. Same on 40-0 and on break point.</p>
+    </div>
+    <div class="why"><strong>Why:</strong> you can't control whether the serve goes in. You can control whether you do the same thing before you hit it. Do the thing, and let the ball do what it does.</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">07</span> · Zones</div>
+    <h2>In the red zone, buy time</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Stretched wide or pushed deep? You're in the red zone. Don't attack. Hit high and deep, cross-court, and get back in position. Then attack.</p>
+    </div>
+    <div class="quote">"Consistency comes from picking the right shot for the zone you are standing in."<cite>Consistency — tactical note</cite></div>
+    <div class="why"><strong>Why:</strong> most of your errors come from trying to do too much from a position where you can't. The red zone isn't a place to win the point. It's a place to survive it.</div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">08</span> · Patience</div>
+    <h2>Rhythm before power</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Find your rhythm first. Hit into a big target. Then add pace. Never the other way round.</p>
+    </div>
+    <div class="why"><strong>Why:</strong> you believe you can only be consistent when hitting hard. The opposite is true — you can only hit hard consistently once you've found the rhythm. Power is what you add, not what you start with.</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">09</span> · Tightness</div>
+    <h2>When it gets tight, check your feet</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Feeling tight? Look down. If your feet have stopped moving, that's the problem — not your forehand. Start moving, exaggerate the follow-through, finish the stroke.</p>
+    </div>
+    <div class="quote">"When it gets tight, the first thing that happens is that your feet stop moving. You begin shortening your strokes and pushing the ball."<cite>Bollettieri, Tennis Handbook</cite></div>
+    <div class="why"><strong>Why:</strong> tightness shows in the feet before it shows in the swing. Fix the movement and the stroke follows.</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">10</span> · Start</div>
+    <h2>The first three points</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>First three points: call the score, do the serve routine, play the pattern. Don't try to win them. Try to do them properly.</p>
+    </div>
+    <div class="why"><strong>Why:</strong> the first game sets the tone for the match. If you start by doing the things rather than chasing the result, the rest of the match has a template to follow.</div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">11</span> · Today</div>
+    <h2>Pick one thing. That's what today is about.</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Before you walk on, pick one thing. Not "win". One thing — serve routine, or feet, or calling the score. That's your job today. The result is not.</p>
+    </div>
+    <div class="quote">"Results will take care of themselves when you focus on the process."<cite>Cohn, The Focused Athlete</cite></div>
+    <div class="why"><strong>Why:</strong> you can't control the result. You can control whether you did the one thing. Judge the day on that, and the results follow — slowly, and then all at once.</div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <div class="eyebrow"><span class="num">12</span> · For the parent</div>
+    <h2>Flat is not the same as nervous</h2>
+    <div class="do">
+      <div class="lbl">Do this</div>
+      <p>Nervous: breathe out, slow down, calm the body. Flat: move more, bounce on the toes, hit the first three balls hard. Don't try to make him calm — try to make him awake.</p>
+    </div>
+    <div class="quote">"Relaxation and breathing techniques can help deal with overstimulation. Psych-up strategies are useful on days when a player feels flat."<cite>Bollettieri, Tennis Handbook</cite></div>
+    <div class="why"><strong>Why:</strong> the standard advice — calm down — is the wrong direction on a flat day. Read him before the match, and change what you do, not what you say.</div>
+  </section>
+
+  <div class="nav">
+    <button id="prev" onclick="go(-1)">← Back</button>
+    <span class="counter"><span id="cur">1</span> / <span id="tot">12</span></span>
+    <button id="next" onclick="go(1)">Next →</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.getElementById('dots');
+  let i = 0;
+
+  slides.forEach((_, n) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (n === 0 ? ' on' : '');
+    d.onclick = () => show(n);
+    dots.appendChild(d);
+  });
+  document.getElementById('tot').textContent = slides.length;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    document.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k === i));
+    document.getElementById('cur').textContent = i + 1;
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === slides.length - 1;
+  }
+
+  function go(d) { show(i + d); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+
+  show(0);
+</script>
+</body>
+</html>
