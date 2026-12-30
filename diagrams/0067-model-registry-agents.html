@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Model registry — agents.entries usage</title>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;margin:2rem;color:#1a1a1a}
+h1{font-size:1.4rem} h2{font-size:1.05rem;color:#555}
+table{border-collapse:collapse;margin-top:1rem;width:100%}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left;font-size:.9rem}
+th{background:#f0f0f0} td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:nth-child(even){background:#fafafa}
+.note{color:#666;font-size:.85rem;margin-top:1rem}
+</style></head><body>
+<h1>Model registry — agents.entries usage</h1>
+<h2>8 models in use · 5 suppliers · sourced from models.providers.*.models[] in openclaw.json</h2>
+<table>
+<tr><th>Model</th><th>Supplier</th><th>contextWindow</th><th>maxTokens</th><th>Agent</th></tr>
+<tr><td>google-ai-studio/models/gemini-2.5-flash</td><td>google-ai-studio</td><td class="num">1,048,576</td><td class="num">8,192</td><td>cato (primary)</td></tr>
+<tr><td>ollama-cloud/glm-5.3-flash</td><td>ollama-cloud</td><td class="num">1,048,576</td><td class="num">131,072</td><td>cc (fallback); mezzo (fallback)</td></tr>
+<tr><td>relace/deepseek-ai/DeepSeek-V4.1-Flash-1214</td><td>relace</td><td class="num">1,048,576</td><td class="num">131,072</td><td>io (primary)</td></tr>
+<tr><td>ollama-cloud/minimax-m3.1-flash</td><td>ollama-cloud</td><td class="num">1,048,576</td><td class="num">131,072</td><td>io (fallback); zeno (primary)</td></tr>
+<tr><td>relace/z-ai/glm-5.3</td><td>relace</td><td class="num">1,048,576</td><td class="num">131,072</td><td>zeno (fallback)</td></tr>
+<tr><td>relace/deepseek-ai/DeepSeek-V4.1-Flash-1017</td><td>relace</td><td class="num">1,000,000</td><td class="num">131,072</td><td>cato (fallback); cc (primary); codo (fallback); io (fallback); zeno (fallback)</td></tr>
+<tr><td>siliconflow/Qwen/Qwen3-Coder-30B-A3B-Instruct</td><td>siliconflow</td><td class="num">262,144</td><td class="num">235,929</td><td>codo (primary)</td></tr>
+<tr><td>zai/glm-4.7-flash</td><td>zai</td><td class="num">200,000</td><td class="num">131,072</td><td>mezzo (primary)</td></tr>
+</table>
+<p class="note">Startup validation (ops#669 C1): every agents.entries.*.model (primary + fallbacks) requires a catalog entry with a positive contextWindow — missing = startup error naming the model and config path. Captured 2026-12-30.</p>
+</body></html>
